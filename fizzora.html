@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fizzora | Sparkling fruit drinks</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b3a;--cream:#fff6e9;--accent:#ff8a3d;--bg:#ffd8a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Fredoka,'Trebuchet MS',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+body.lock{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #4b45c6;outline-offset:2px}
+h1,h2{line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:1.5rem;text-align:center}
+section{padding:6rem max(1.2rem,calc((100vw - 1140px)/2));scroll-margin-top:70px}
+nav{position:fixed;inset:14px 14px auto;z-index:20;display:flex;align-items:center;gap:1.6rem;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:.6rem .8rem .6rem 1.4rem;box-shadow:4px 4px 0 var(--ink)}
+.logo{font-weight:700;font-size:1.6rem;margin-right:auto}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.75rem 1.4rem;font-weight:500;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--accent)}
+.btn.line{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+#hero{overflow:hidden;min-height:100vh;background:var(--bg);transition:background .6s;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;padding-top:7rem}
+#hero h1{font-size:clamp(3rem,8vw,6.5rem);margin:.6rem 0 1rem}
+.tag{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:.3rem 1rem}
+.copy p{font-size:1.2rem;line-height:1.5;max-width:30rem;margin-bottom:1.6rem}
+.copy>*{animation:up .6s both}.copy>:nth-child(2){animation-delay:.08s}.copy>:nth-child(3){animation-delay:.16s}.copy>:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.stage{position:relative;display:grid;place-items:center;height:560px}
+.blob{position:absolute;width:min(440px,85vw);aspect-ratio:1;background:#fff;opacity:.55;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:morph 12s linear infinite}
+@keyframes morph{50%{border-radius:60% 40% 35% 65%/55% 62% 38% 45%}to{transform:rotate(360deg)}}
+#heroCan{position:relative;width:240px;animation:float 4s ease-in-out infinite}
+#heroCan svg{animation:swing .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes swing{from{opacity:0;transform:translateX(var(--from,120px)) rotate(14deg)}}
+svg{display:block;width:100%}
+.ctrl{position:absolute;bottom:0;display:flex;gap:.7rem;align-items:center}
+.round{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-size:1.3rem}
+.dots button{width:12px;height:12px;border-radius:9px;border:2px solid var(--ink);margin:0 3px;transition:width .3s}
+.dots button.on{width:32px;background:var(--ink)}
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:1rem 0;font-size:1.5rem}
+.ticker div{display:inline-block;animation:roll 22s linear infinite}
+@keyframes roll{to{transform:translateX(-50%)}}
+.filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.filters input{border:2px solid var(--ink);border-radius:99px;padding:.6rem 1.2rem;background:#fff;min-width:220px}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:.5rem 1.1rem;background:#fff}
+.chip.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+.card{border:2px solid var(--ink);border-radius:28px;padding:1.4rem;text-align:center;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;gap:.5rem}
+.card:hover{transform:translateY(-8px);box-shadow:6px 8px 0 var(--ink)}
+.card .pic{width:110px;margin:0 auto;transition:transform .3s;cursor:pointer}
+.card:hover .pic{transform:rotate(-7deg) scale(1.05)}
+.card small{line-height:1.4}
+.card .btn{margin-top:auto}
+#story{background:#2f2a7a;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.step{background:#fff;color:var(--ink);border-radius:28px;padding:2rem;line-height:1.5}
+.step b{display:block;font-size:3rem;color:var(--accent)}
+.rv{opacity:0;transform:translateY(40px) rotate(1.5deg);transition:.7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+#box{text-align:center}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.5rem}
+.pick{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1rem}
+.pick span{display:inline-block;width:2.4rem;font-size:1.3rem}
+.pick button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink)}
+.bar{height:16px;border:2px solid var(--ink);border-radius:99px;background:#fff;max-width:420px;margin:0 auto 1rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+#join{background:var(--accent);text-align:center}
+#join input,.field input{border:2px solid var(--ink);border-radius:14px;padding:.8rem 1rem;width:100%;background:#fff}
+#join form{display:flex;justify-content:center;gap:.6rem;max-width:480px;margin:1.5rem auto 0;flex-wrap:wrap}
+#join input{flex:1;min-width:200px;width:auto}
+.msg{min-height:1.4rem;margin-top:.6rem;font-weight:500}
+footer{background:var(--ink);color:#fff;padding:3rem 1.4rem 1.4rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;line-height:2}
+footer button{color:#fff;display:block}
+footer .own{width:100%;border-top:1px solid #ffffff33;padding-top:1rem;text-align:right}
+dialog{border:2px solid var(--ink);border-radius:26px;padding:1.6rem;width:min(520px,94vw);max-height:88vh;margin:auto;background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:#1d1b3aaa}
+dialog[open]{animation:up .3s}
+dialog h3{font-size:1.8rem;margin-bottom:1rem}
+.x{float:right;font-size:1.8rem}
+.item{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.7rem 0;border-bottom:1px solid #1d1b3a33}
+.item button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink)}
+.field{margin-bottom:.6rem}.field small{color:#b3261e}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,200%);background:var(--ink);color:#fff;padding:.8rem 1.4rem;border-radius:99px;z-index:30;transition:.35s}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:800px){
+ nav{gap:.5rem;padding-left:1rem}nav a.l{display:none}.logo{font-size:1.3rem}.btn{padding:.6rem 1rem}
+ #hero{grid-template-columns:minmax(0,1fr);text-align:center}.copy p{margin-inline:auto}
+ .stage{height:500px}#heroCan{width:190px}.steps{grid-template-columns:1fr}
+}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+#prog{position:fixed;left:0;top:0;height:5px;background:var(--ink);z-index:25;width:0}
+.mini{position:absolute;left:50%;top:50%;width:54px;margin:-54px 0 0 -27px;pointer-events:none;animation:burst .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.3)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.1)}}
+.ltr{display:inline-block;white-space:pre;animation:drop .6s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-18deg)}}
+.fly{position:fixed;width:60px;z-index:40;pointer-events:none}
+.bump{animation:bump .45s}@keyframes bump{40%{transform:scale(1.3)}}
+.card{opacity:0;translate:0 60px;transition:opacity .6s,translate .6s cubic-bezier(.2,1.4,.4,1),transform .25s,box-shadow .25s}
+.card.in{opacity:1;translate:0 0}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:30px;left:-60px;background:#ffffff55;transform:skewX(-20deg);transition:left .5s}
+.btn:hover::after{left:120%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}.card{opacity:1;translate:none}}
+
+select,textarea{font:inherit;color:inherit;border:2px solid var(--ink);border-radius:14px;padding:.6rem 1rem;background:#fff}
+textarea{width:100%}
+.card{position:relative}.heart{position:absolute;right:14px;top:12px;font-size:1.6rem;z-index:2}
+.form{max-width:560px;margin:1.5rem auto 0;display:grid;gap:.7rem}.form input,.form select{border:2px solid var(--ink);border-radius:14px;padding:.8rem 1rem;background:#fff;width:100%}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.5rem}
+.rev{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1.2rem;overflow-wrap:anywhere}.stars{color:#e07800}
+details{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:1rem 1.3rem;max-width:720px;margin:0 auto .8rem;line-height:1.6}summary{cursor:pointer;font-weight:500}
+.track{display:flex;gap:6px;margin:.4rem 0;font-size:.8rem}.track span{flex:1;border-top:5px solid #ccc;padding-top:3px}.track span.done{border-color:var(--accent)}
+#top{position:fixed;right:18px;bottom:18px;z-index:20;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:none}
+body.dark{--cream:#15142a;--ink:#f3f0ff}
+body.dark nav,body.dark .chip,body.dark .filters input,body.dark select,body.dark textarea,body.dark .rev,body.dark details,body.dark .form input,body.dark .field input,body.dark #join input,body.dark .round,body.dark .btn.line,body.dark .tag,body.dark .step{background:#24223f;color:#f3f0ff}
+body.dark .btn,body.dark .chip.on,body.dark .ticker,body.dark #toast,body.dark #top{background:#f3f0ff;color:#1d1b3a}
+body.dark .btn.line{background:#24223f;color:#f3f0ff}
+body.dark .card,body.dark #hero,body.dark .pick,body.dark #join{color:#1d1b3a;--ink:#1d1b3a}
+body.dark .card .btn,body.dark #hero .btn,body.dark #join .btn{background:#1d1b3a;color:#fff}
+body.dark #hero .btn.line,body.dark #hero .tag,body.dark #hero .round,body.dark #join input{background:#fff;color:#1d1b3a}
+body.dark footer{background:#0b0a18;color:#fff}
+@media(max-width:800px){#theme{padding:0 .2rem}}
+</style>
+</head>
+<body>
+<div id="prog"></div><canvas id="fx"></canvas>
+<nav>
+  <a class="logo" href="#hero">fizzora ●</a>
+  <a class="l" href="#flavours">Flavours</a><a class="l" href="#story">Our story</a><a class="l" href="#box">Build a box</a>
+  <button id="theme" aria-label="Toggle dark mode">🌓</button>
+  <button class="btn" id="cartBtn">Cart (<span id="count">0</span>)</button>
+</nav>
+
+<section id="hero">
+  <div class="copy" id="copy"></div>
+  <div class="stage">
+    <div class="blob"></div><div id="heroCan"></div>
+    <div class="ctrl"><button class="round" id="prev" aria-label="Previous flavour">←</button><div class="dots" id="dots"></div><button class="round" id="next" aria-label="Next flavour">→</button></div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="flavours">
+  <h2>Pick your fizz</h2>
+  <div class="filters"><input id="q" type="search" placeholder="Search flavour or fruit" aria-label="Search flavours"><div id="chips"></div><select id="sort" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="fav">My favourites</option></select></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="story">
+  <h2>How a can gets made</h2>
+  <div class="steps">
+    <div class="step rv"><b>1</b>We start with real fruit juice, picked for flavour rather than looks.</div>
+    <div class="step rv"><b>2</b>We add sparkling water and a little botanical extract. Nothing artificial.</div>
+    <div class="step rv"><b>3</b>Each batch is chilled, canned and sent out to shops and doorsteps.</div>
+  </div>
+</section>
+
+<section id="box">
+  <h2>Build a box of 12</h2>
+  <p style="margin-bottom:1.4rem">Mix any flavours. A full box costs Rs. 3,600 and saves you money.</p>
+  <div class="picker" id="picker"></div>
+  <div class="bar"><i id="fill"></i></div>
+  <p style="margin-bottom:1rem" id="chosen"></p>
+  <button class="btn" id="addBox">Add box to cart</button>
+</section>
+
+<section id="reviews">
+  <h2>Reviews</h2>
+  <form class="form" id="rf" novalidate><input id="rname" placeholder="Your name" aria-label="Your name" maxlength="40"><select id="rflav" aria-label="Flavour"></select><select id="rstar" aria-label="Rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><textarea id="rtext" rows="3" placeholder="What did you think?" aria-label="Review" maxlength="300"></textarea><button class="btn">Post review</button><p class="msg" id="rmsg" role="status"></p></form>
+  <div class="reviews" id="rlist"></div>
+</section>
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>How much is delivery?</summary>Rs. 350, and free when your items come to Rs. 3,000 or more.</details>
+  <details><summary>How do I pay?</summary>Cash on delivery.</details>
+  <details><summary>Do you have a discount code?</summary>Use FIZZ10 in your cart for 10% off.</details>
+  <details><summary>How do I track an order?</summary>Open "My orders" at the bottom of the page.</details>
+</section>
+<section id="contact">
+  <h2>Contact us</h2>
+  <form class="form" id="cf" novalidate><input id="cname" placeholder="Your name" aria-label="Your name"><input id="cmail" type="email" placeholder="Email" aria-label="Email"><textarea id="ctext" rows="4" placeholder="Your message" aria-label="Message"></textarea><button class="btn">Send message</button><p class="msg" id="cmsg" role="status"></p></form>
+</section>
+
+<section id="join">
+  <h2>Hear about new flavours first</h2>
+  <p>One short email when something new is chilling.</p>
+  <form id="sub" novalidate><input id="email" type="email" placeholder="you@example.com" aria-label="Email"><button class="btn">Subscribe</button></form>
+  <p class="msg" id="subMsg" role="status"></p>
+</section>
+
+<footer>
+  <div><b class="logo">fizzora ●</b><br>Sparkling fruit drinks.</div>
+  <div><a href="#flavours">Flavours</a><br><a href="#box">Build a box</a><br><a href="#reviews">Reviews</a><br><a href="#faq">Questions</a><br><a href="#contact">Contact</a></div>
+  <div><button id="orders">My orders</button><button id="delivery">Delivery info</button></div>
+  <div class="own">Owner: chandrakumarvishanan</div>
+</footer>
+
+<dialog id="dlg"><button class="x" aria-label="Close">×</button><div id="dbody"></div></dialog>
+<div id="toast" role="status"></div><button id="top" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rs=n=>'Rs. '+n.toLocaleString('en-US');
+const F=[
+ {id:'mango',n:'Mango Tide',t:'Tropical',bg:'#ffd8a8',c:'#ff8a3d',c2:'#ffd23f',p:350,d:'Ripe mango with a pinch of sea salt.'},
+ {id:'lychee',n:'Lychee Cloud',t:'Floral',bg:'#ffd6e7',c:'#e85d9e',c2:'#fff0f6',p:370,d:'Soft lychee and a hint of rose.'},
+ {id:'lime',n:'Lime Spark',t:'Citrus',bg:'#dcf5b0',c:'#4f9d2f',c2:'#d8f36a',p:330,d:'Sharp lime warmed with ginger.'},
+ {id:'berry',n:'Berry Dusk',t:'Berry',bg:'#dccdfa',c:'#6a3fc0',c2:'#ff7ab6',p:380,d:'Dark berries and hibiscus.'},
+ {id:'peach',n:'Peach Breeze',t:'Floral',bg:'#ffdccb',c:'#f2664b',c2:'#ffc09f',p:350,d:'Juicy peach with cool mint.'},
+ {id:'passion',n:'Passion Pop',t:'Tropical',bg:'#fff0a6',c:'#7b2d5e',c2:'#ffcf33',p:360,d:'Tangy passion fruit, very bubbly.'}];
+const BOX=3600;
+// original can art: two waves and bubbles
+function can(f){const g='g'+f.id+Math.random().toString(36).slice(2,6);return`<svg viewBox="0 0 200 400" role="img" aria-label="${f.n} can"><defs><linearGradient id="${g}"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><clipPath id="${g}c"><rect x="12" y="24" width="176" height="352" rx="28"/></clipPath></defs>
+<g clip-path="url(#${g}c)"><rect width="200" height="400" fill="${f.c}"/><path d="M0 230Q50 190 100 230T200 230V400H0Z" fill="${f.c2}"/><path d="M0 290Q50 250 100 290T200 290V400H0Z" fill="#fff" opacity=".5"/>
+<g fill="#fff" opacity=".75"><circle cx="48" cy="210" r="9"/><circle cx="150" cy="190" r="15"/><circle cx="120" cy="212" r="5"/><circle cx="165" cy="52" r="7"/></g>
+<text x="100" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">fizzora</text><text x="100" y="140" text-anchor="middle" font-size="22" fill="#fff">${f.n}</text><text x="100" y="355" text-anchor="middle" font-size="15" fill="#1d1b3a">330 ml sparkling</text><rect width="200" height="400" fill="url(#${g})"/></g>
+<rect x="34" y="10" width="132" height="18" rx="7" fill="#c9ced8"/><rect x="34" y="373" width="132" height="16" rx="7" fill="#aab0bd"/></svg>`}
+
+/* hero slider */
+let i=0,timer;
+function slide(n,dir=1){i=(n+F.length)%F.length;const f=F[i];
+ $('#hero').style.background=f.bg;
+ $('#copy').innerHTML=`<span class="tag">${f.t}</span><h1>${f.n}</h1><p>${f.d} A lightly sparkling drink made with real fruit.</p><div><button class="btn" data-add="${f.id}">Add to cart · ${rs(f.p)}</button> <a class="btn line" href="#flavours">All flavours</a></div>`;
+ $('#heroCan').style.setProperty('--from',dir*130+'px');$('#heroCan').innerHTML=can(f);
+ $('#dots').innerHTML=F.map((x,k)=>`<button data-dot="${k}" class="${k===i?'on':''}" aria-label="${x.n}"></button>`).join('');
+ restart()}
+function restart(){clearTimeout(timer);timer=setTimeout(()=>{if($('#dlg').open||document.hidden)restart();else slide(i+1)},4500)}
+$('#prev').onclick=()=>slide(i-1,-1);$('#next').onclick=()=>slide(i+1);
+$('#dots').onclick=e=>{const k=e.target.dataset.dot;if(k!=null)slide(+k,+k>i?1:-1)};
+let sx;$('.stage').ontouchstart=e=>sx=e.touches[0].clientX;$('.stage').ontouchend=e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)slide(i+(d<0?1:-1),d<0?1:-1)};
+
+/* flavour grid */
+let type='All';
+function grid(){const q=$('#q').value.trim().toLowerCase();
+ $('#chips').innerHTML=['All',...new Set(F.map(f=>f.t))].map(t=>`<button class="chip ${t===type?'on':''}" data-type="${t}">${t}</button>`).join(' ');
+ const l=F.filter(f=>(type==='All'||f.t===type)&&(f.n+' '+f.d).toLowerCase().includes(q));
+ const sv=$('#sort').value,fav=load('fizz_fav',[]);if(sv==='low')l.sort((a,b)=>a.p-b.p);if(sv==='high')l.sort((a,b)=>b.p-a.p);if(sv==='fav')l.splice(0,l.length,...l.filter(f=>fav.includes(f.id)));
+ $('#grid').innerHTML=l.length?l.map(f=>`<article class="card" style="background:${f.bg}"><button class="heart" data-fav="${f.id}" aria-label="Favourite ${f.n}">${fav.includes(f.id)?'❤️':'🤍'}</button><div class="pic" data-view="${f.id}">${can(f)}</div><h3>${f.n}</h3><small>${f.d}</small><button class="btn" data-add="${f.id}">Add · ${rs(f.p)}</button></article>`).join(''):(sv==='fav'?'<p>No favourites yet. Tap a heart on a flavour.</p>':'<p>No flavour matches. Try "mango" or "lime".</p>')}
+$('#q').oninput=grid;$('#chips').onclick=e=>{const t=e.target.dataset.type;if(t){type=t;grid()}};
+
+/* cart */
+let cart=load('fizz_cart',[]);
+const sub=()=>cart.reduce((s,c)=>s+c.price*c.qty,0);
+let coupon=load('fizz_coupon','');
+const disc=()=>coupon==='FIZZ10'?Math.round(sub()*.1):0;
+const ship=()=>!sub()||sub()>=3000?0:350;
+const total=()=>sub()-disc()+ship();
+const bill=()=>`<p style="margin:1rem 0;line-height:1.7">Items ${rs(sub())}<br>${disc()?'Discount −'+rs(disc())+'<br>':''}Delivery ${ship()?rs(ship()):'Free'}<br><b style="font-size:1.3rem">Total ${rs(total())}</b></p>`;
+function sync(){save('fizz_cart',cart);$('#count').textContent=cart.reduce((s,c)=>s+c.qty,0)}
+function add(key,name,price){const c=cart.find(x=>x.key===key);c?c.qty++:cart.push({key,name,price,qty:1});sync();toast(name+' added to cart')}
+let tt;function toast(m){const t=$('#toast');($('#dlg').open?$('#dlg'):document.body).appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function modal(h){$('#dbody').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal();document.body.classList.add('lock')}
+$('.x').onclick=()=>$('#dlg').close();$('#dlg').onclose=()=>document.body.classList.remove('lock');
+$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+function showCart(){
+ modal(`<h3>Your cart</h3>${cart.length?cart.map((c,k)=>`<div class="item"><span>${esc(c.name)}<br><small>${rs(c.price)} each</small></span><span><button data-q="${k}" data-d="-1" aria-label="Less">−</button> ${+c.qty} <button data-q="${k}" data-d="1" aria-label="More">+</button></span></div>`).join('')+`<p style="margin-top:1rem"><input id="code" placeholder="Discount code" aria-label="Discount code" value="${esc(coupon)}" style="border:2px solid var(--ink);border-radius:14px;padding:.5rem;max-width:180px;background:#fff;color:#1d1b3a"> <button class="btn" id="apply">Apply</button></p>${bill()}<button class="btn" id="checkout">Checkout</button>`:'<p>Your cart is empty.</p>'}`);
+ if($('#checkout'))$('#checkout').onclick=checkout;
+ if($('#apply'))$('#apply').onclick=()=>{const v=$('#code').value.trim().toUpperCase();coupon=v==='FIZZ10'?v:'';save('fizz_coupon',coupon);showCart();toast(coupon?'10% discount applied':'That code is not valid')}}
+$('#dbody').onclick=e=>{const k=e.target.dataset.q;if(k==null)return;e.stopPropagation();cart[k].qty+=+e.target.dataset.d;if(cart[k].qty<1)cart.splice(k,1);sync();showCart()};
+function checkout(){
+ const fields=[['name','Full name','text',v=>v.length>1],['mail','Email','email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)],['tel','Phone','tel',v=>/^\+?[\d\s-]{9,}$/.test(v)],['addr','Delivery address','text',v=>v.length>7]];
+ modal(`<h3>Checkout</h3><form id="co" novalidate>${fields.map(([id,l,t])=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" type="${t}"><small id="e-${id}"></small></div>`).join('')}<p style="margin:.6rem 0">Pay ${rs(total())} cash on delivery</p><button class="btn">Place order</button></form>`);
+ $('#co').onsubmit=e=>{e.preventDefault();let ok=true;for(const[id,l,,test]of fields){const good=test($('#'+id).value.trim());$('#e-'+id).textContent=good?'':'Enter a valid '+l.toLowerCase()+'.';ok=ok&&good}
+  if(!ok)return;const o={ref:'FZ'+Date.now().toString().slice(-6),name:$('#name').value.trim(),total:total(),items:cart.map(c=>c.qty+' × '+c.name).join(', '),at:Date.now(),cart:cart.map(c=>({...c}))};
+  save('fizz_orders',[o,...load('fizz_orders',[])]);cart=[];sync();
+  modal(`<h3>Order placed ✓</h3><p>Thank you, ${esc(o.name)}. Your reference is <b>${o.ref}</b>.</p><p style="margin-top:.6rem"><small>Demo shop: orders are saved in this browser only.</small></p>`)}}
+$('#cartBtn').onclick=showCart;
+function myOrders(){const o=load('fizz_orders',[]);modal('<h3>My orders</h3>'+(o.length?o.map((x,k)=>{const age=(Date.now()-x.at)/36e5,step=age<1?0:age<24?1:age<48?2:3;return`<div style="border-bottom:1px solid #8885;padding:.8rem 0"><b>${esc(x.ref)}</b> · ${rs(+x.total)}<br><small>${esc(x.items)}</small><div class="track">${['Placed','Packed','On the way','Delivered'].map((n,j)=>`<span class="${j<=step?'done':''}">${n}</span>`).join('')}</div>${x.cart?`<button class="btn" data-again="${k}">Order again</button>`:''}</div>`}).join('')+'<p><small>Demo: status moves forward with time.</small></p>':'<p>No orders yet.</p>'))}
+$('#orders').onclick=myOrders;
+$('#delivery').onclick=()=>modal('<h3>Delivery info</h3><p>Sample policy: Colombo in 1–2 days, other areas in 3–5 days. Rs. 350, free from Rs. 3,000. Cash on delivery.</p>');
+
+/* box builder */
+const box={};const boxN=()=>Object.values(box).reduce((a,b)=>a+b,0);
+function picker(){const n=boxN();
+ $('#picker').innerHTML=F.map(f=>`<div class="pick" style="background:${f.bg}"><p>${f.n}</p><button data-b="${f.id}" data-d="-1" aria-label="Remove ${f.n}">−</button><span>${box[f.id]||0}</span><button data-b="${f.id}" data-d="1" aria-label="Add ${f.n}">+</button></div>`).join('');
+ $('#fill').style.width=n/12*100+'%';$('#chosen').textContent=n+' of 12 cans chosen'}
+$('#picker').onclick=e=>{const id=e.target.dataset.b;if(!id)return;const d=+e.target.dataset.d;if(d>0&&boxN()>=12)return toast('Your box is full');box[id]=Math.max(0,(box[id]||0)+d);picker()};
+$('#addBox').onclick=()=>{if(boxN()<12)return toast(`Choose ${12-boxN()} more cans`);const desc=F.filter(f=>box[f.id]).map(f=>box[f.id]+' '+f.n).join(', ');add('box:'+desc,'Box of 12 ('+desc+')',BOX);for(const k in box)delete box[k];picker()};
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),v=e.target.closest('[data-view]');
+ if(a){const f=F.find(x=>x.id===a.dataset.add);add(f.id,f.n,f.p)}
+ if(v){const f=F.find(x=>x.id===v.dataset.view);modal(`<h3>${f.n}</h3><div style="width:150px;margin:auto">${can(f)}</div><p style="margin:1rem 0">${f.d} 330 ml can.</p><button class="btn" data-add="${f.id}">Add · ${rs(f.p)}</button>`)}});
+$('#sub').onsubmit=e=>{e.preventDefault();const v=$('#email').value.trim().toLowerCase(),m=$('#subMsg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return m.textContent='Please enter a valid email address.';
+ const l=load('fizz_subs',[]);if(l.includes(v))return m.textContent='You are already on the list.';save('fizz_subs',[...l,v]);m.textContent='You are on the list. Thank you!';$('#email').value=''};
+
+$('#tick').textContent='Real fruit  ✦  Lightly sparkling  ✦  Nothing artificial  ✦  Six flavours  ✦  '.repeat(6);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+slide(0);grid();picker();sync();
+
+/* extra motion */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heroFx(){
+ const h=$('#copy h1'),name=h.textContent;h.setAttribute('aria-label',name);let k=0;
+ h.innerHTML=name.split(' ').map(w=>'<span style="display:inline-block">'+[...w].map(c=>`<span class="ltr" aria-hidden="true" style="animation-delay:${k++*45}ms">${c}</span>`).join('')+'</span>').join(' ');
+ if(calm)return;
+ for(let n=0;n<8;n++){const m=document.createElement('div');m.className='mini';m.innerHTML=can(F[(i+n)%F.length]);const a=n/8*Math.PI*2,R=Math.min(260,innerWidth*.42);
+  m.style.setProperty('--x',Math.cos(a)*R+'px');m.style.setProperty('--y',Math.sin(a)*R+'px');m.style.setProperty('--r',(n%2?200:-200)+'deg');$('.stage').prepend(m);m.onanimationend=()=>m.remove();setTimeout(()=>m.remove(),1200)}
+}
+const slideBase=slide;slide=(n,d)=>{slideBase(n,d);heroFx()};heroFx();
+function fly(el,f){if(calm)return;const r=el.getBoundingClientRect(),t=$('#cartBtn').getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.innerHTML=can(f);document.body.appendChild(d);
+ d.animate([{left:r.left+'px',top:r.top-90+'px',transform:'rotate(0) scale(1)'},{left:(r.left+t.left)/2+'px',top:Math.max(0,Math.min(r.top,t.top)-20)+'px',transform:'rotate(200deg) scale(1.2)',offset:.5},{left:t.left+'px',top:t.top+'px',transform:'rotate(360deg) scale(.2)'}],{duration:800,easing:'ease-in-out'}).onfinish=()=>{d.remove();const c=$('#cartBtn');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a&&!a.closest('dialog'))fly(a,F.find(x=>x.id===a.dataset.add))},true);
+const cardIO=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,n)=>{x.target.style.transitionDelay=n*90+'ms';x.target.classList.add('in');cardIO.unobserve(x.target);setTimeout(()=>x.target.style.transitionDelay='',1200)}),{threshold:.1});
+const watch=()=>document.querySelectorAll('.card:not(.in)').forEach(c=>cardIO.observe(c));
+new MutationObserver(watch).observe($('#grid'),{childList:true});watch();
+addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=scrollY/max*100+'%';$('.stage').style.rotate=Math.min(scrollY/40,14)+'deg'},{passive:true});
+const cv=$('#fx'),cx=cv.getContext('2d');let mx=-999,my=-999;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const bubbles=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),r:3+Math.random()*9,v:.0006+Math.random()*.0015}));
+if(!calm)(function tick(){cx.clearRect(0,0,cv.width,cv.height);for(const b of bubbles){b.y-=b.v;if(b.y<-.05){b.y=1.05;b.x=Math.random()}
+ let x=b.x*cv.width+Math.sin(b.y*20+b.r)*14,y=b.y*cv.height;const d=Math.hypot(x-mx,y-my);if(d<110)x+=(x-mx)/(d||1)*(110-d)*.5;
+ cx.beginPath();cx.arc(x,y,b.r,0,7);cx.fillStyle='rgba(255,255,255,.35)';cx.fill();cx.strokeStyle='rgba(29,27,58,.22)';cx.stroke()}requestAnimationFrame(tick)})();
+
+/* favourites, reviews, contact, theme */
+$('#sort').onchange=grid;
+document.addEventListener('click',e=>{const h=e.target.closest('[data-fav]'),g=e.target.closest('[data-again]');
+ if(h){let f=load('fizz_fav',[]);const id=h.dataset.fav,on=!f.includes(id);f=on?[...f,id]:f.filter(x=>x!==id);save('fizz_fav',f);grid();document.querySelectorAll('.card').forEach(c=>c.classList.add('in'));toast(on?'Added to favourites':'Removed from favourites')}
+ if(g){const o=load('fizz_orders',[])[g.dataset.again];o.cart.forEach(c=>{const x=cart.find(y=>y.key===c.key);x?x.qty+=c.qty:cart.push({...c})});sync();showCart()}});
+$('#rflav').innerHTML=F.map(f=>`<option>${f.n}</option>`).join('');
+function reviews(){const l=load('fizz_reviews',[]);$('#rlist').innerHTML=l.length?l.map((x,k)=>`<div class="rev"><div class="stars">${'★'.repeat(Math.min(5,Math.max(1,x.star|0)))}</div><b>${esc(x.name)}</b> · ${esc(x.flav)}<p>${esc(x.text)}</p><button data-del="${k}"><u>Delete</u></button></div>`).join(''):'<p style="text-align:center;grid-column:1/-1">No reviews yet. Be the first.</p>'}
+$('#rlist').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const l=load('fizz_reviews',[]);l.splice(+b.dataset.del,1);save('fizz_reviews',l);reviews()};
+$('#rf').onsubmit=e=>{e.preventDefault();const name=$('#rname').value.trim(),text=$('#rtext').value.trim();if(name.length<2||text.length<5)return $('#rmsg').textContent='Enter your name and at least 5 characters of review.';
+ save('fizz_reviews',[{name,text,flav:$('#rflav').value,star:+$('#rstar').value},...load('fizz_reviews',[])]);$('#rf').reset();$('#rmsg').textContent='Thank you for your review!';reviews()};
+$('#cf').onsubmit=e=>{e.preventDefault();const name=$('#cname').value.trim(),mail=$('#cmail').value.trim(),text=$('#ctext').value.trim();
+ if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)||text.length<10)return $('#cmsg').textContent='Enter your name, a valid email and a message of 10 characters or more.';
+ save('fizz_messages',[...load('fizz_messages',[]),{name,mail,text,at:Date.now()}]);$('#cf').reset();$('#cmsg').textContent='Message saved. (Demo: it stays in this browser.)'};
+const theme=d=>document.body.classList.toggle('dark',d);theme(load('fizz_dark',false));
+$('#theme').onclick=()=>{const d=!document.body.classList.contains('dark');theme(d);save('fizz_dark',d)};
+addEventListener('scroll',()=>$('#top').style.display=scrollY>600?'block':'none',{passive:true});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+reviews();grid();
+</script>
+</body>
+</html>
